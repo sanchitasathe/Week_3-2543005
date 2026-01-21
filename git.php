@@ -1,23 +1,23 @@
 <?php
-// Database connection settings
-$host = "localhost";      // Change if needed
-$username = "root";       // Your DB username
-$password = "";           // Your DB password
-$database = "school";     // Your DB name
 
-// Create connection
+$host = "localhost";      
+$username = "root";       
+$password = "";           
+$database = "school";     
+
+
 $conn = new mysqli($host, $username, $password, $database);
 
-// Check connection
+
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// SQL query to fetch all student records
+
 $sql = "SELECT * FROM students";
 $result = $conn->query($sql);
 
-// Start HTML output
+
 echo "<!DOCTYPE html>
 <html>
 <head>
@@ -47,9 +47,9 @@ echo "<!DOCTYPE html>
 echo "<table>";
 echo "<caption>Student Records</caption>";
 
-// Check if records exist
+
 if ($result->num_rows > 0) {
-    // Fetch column headers dynamically
+    
     $fields = $result->fetch_fields();
     echo "<tr>";
     foreach ($fields as $field) {
@@ -57,7 +57,7 @@ if ($result->num_rows > 0) {
     }
     echo "</tr>";
 
-    // Output data rows
+    
     while ($row = $result->fetch_assoc()) {
         echo "<tr>";
         foreach ($row as $data) {
@@ -72,6 +72,7 @@ if ($result->num_rows > 0) {
 echo "</table>";
 echo "</body></html>";
 
-// Close connection
+
 $conn->close();
 ?>
+
